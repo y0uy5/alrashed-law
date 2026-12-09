@@ -872,11 +872,12 @@
         const LIVE_SITE_URL = "https://y0uy5.github.io/alrashed-law/";
         const BOOKINGS_WA_NUMBER = "962799219990";
 
-        // 1. Official Data for All 6 Lawyers (Ordered per user request: Shaaban, Shawawreh, Sawsan, Ayman Shdeifat first)
+        // 1. Official Data for All 6 Lawyers (With adjusted upward portrait framing for Shaaban & Shawawreh)
         const lawyersData = [
             {
                 id: 1,
                 initials: "م ش",
+                imgStyle: "object-fit: cover; object-position: center 45%; transform: scale(1.26) translateY(-10.3%);",
                 imageCandidates: [
                     "استاذ محمد شعبان.jpg",
                     "استاذ محمد شعبان.JPG",
@@ -899,6 +900,7 @@
             {
                 id: 2,
                 initials: "م س",
+                imgStyle: "object-fit: cover; object-position: center 45%; transform: scale(1.24) translateY(-9.5%);",
                 imageCandidates: [
                     "استاذ محمد الشواورة.jpg",
                     "استاذ محمد الشواورة.JPG",
@@ -921,6 +923,7 @@
             {
                 id: 3,
                 initials: "س ش",
+                imgStyle: "object-fit: cover; object-position: top center;",
                 imageCandidates: [
                     "استاذة سوسن الشحروري.jpg",
                     "استاذة سوسن الشحروري.JPG",
@@ -943,6 +946,7 @@
             {
                 id: 4,
                 initials: "أ ش",
+                imgStyle: "object-fit: cover; object-position: top center;",
                 imageCandidates: [
                     "دكتور ايمن الشديفات.jpg",
                     "دكتور ايمن الشديفات.JPG",
@@ -964,6 +968,7 @@
             {
                 id: 5,
                 initials: "ز م",
+                imgStyle: "object-fit: cover; object-position: top center;",
                 imageCandidates: [
                     "استاذ زيد المناصير.jpg",
                     "استاذ زيد المناصير.JPG",
@@ -985,6 +990,7 @@
             {
                 id: 6,
                 initials: "ع س",
+                imgStyle: "object-fit: cover; object-position: top center;",
                 imageCandidates: [
                     "استاذ عامر السلايطة.jpg",
                     "استاذ عامر السلايطة.JPG",
@@ -1114,7 +1120,7 @@
                         <div class="flex items-center justify-between gap-3 mb-4">
                             <div class="w-16 h-16 rounded-2xl bg-charcoal text-gold font-heading font-extrabold text-lg flex items-center justify-center border-2 border-gold/40 shrink-0 overflow-hidden shadow-sm relative">
                                 <img id="lawyer-img-${lawyer.id}" alt="${lawyer.name}"
-                                    style="display: none; object-fit: cover; object-position: top center;"
+                                    style="display: none; ${lawyer.imgStyle}"
                                     class="w-full h-full">
                                 <div id="lawyer-fallback-${lawyer.id}" class="flex flex-col items-center justify-center w-full h-full bg-gradient-to-br from-charcoal to-black text-gold">
                                     <span class="font-heading font-black text-base leading-none">${lawyer.initials}</span>
@@ -1210,7 +1216,7 @@
             const avatarContainer = document.getElementById('modal-avatar');
             avatarContainer.innerHTML = `
                 <img id="modal-lawyer-img" alt="${lawyer.name}"
-                    style="display: none; object-fit: cover; object-position: top center;"
+                    style="display: none; ${lawyer.imgStyle}"
                     class="w-full h-full">
                 <div id="modal-lawyer-fb" class="flex flex-col items-center justify-center w-full h-full bg-charcoal text-gold">
                     <span class="font-heading font-black text-lg leading-none">${lawyer.initials}</span>
