@@ -1,14 +1,208 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب الرشيد للقانون | للمحاماة والاستشارات القانونية والتحكيم</title>
+    <meta name="description" content="مكتب الرشيد للقانون للمحاماة والاستشارات القانونية والتحكيم - تأسس عام ٢٠١١ في المملكة الأردنية الهاشمية - عمّان، الدوار السابع.">
+
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- QRCode.js Library for High-Resolution Dynamic QR Generation -->
+
+    <!-- QRCode.js Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    
+
     <!-- Tailwind CSS -->
-<!-- ... existing code ... -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#121212',
+                        'charcoal-light': '#1E1E1E',
+                        gold: '#C5A059',
+                        'gold-light': '#DFC07D',
+                        'gold-dark': '#9E7B36',
+                    },
+                    fontFamily: {
+                        heading: ['Cairo', 'sans-serif'],
+                        body: ['Tajawal', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04)',
+                        'card-hover': '0 20px 40px -10px rgba(0, 0, 0, 0.14)',
+                        'hero': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F7F7F8;
+            color: #121212;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        .hero-pattern {
+            background-color: #121212;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(197, 160, 89, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(197, 160, 89, 0.12) 0%, transparent 50%),
+                linear-gradient(135deg, #0D0D0D 0%, #1C1C1C 50%, #111111 100%);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #DFC07D 0%, #C5A059 55%, #9E7B36 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2C2C2C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+    </style>
+</head>
+<body class="pb-24 antialiased selection:bg-gold selection:text-charcoal">
+
+    <!-- =====================================================================
+         FLOATING SIDE NAVIGATION BUTTON & DRAWER (vCard Signature Style)
+    ====================================================================== -->
+    <button type="button" onclick="toggleNavDrawer()" aria-label="القائمة السريعة"
+        class="fixed left-4 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-charcoal text-gold border border-gold/40 shadow-xl flex items-center justify-center hover:scale-105 hover:bg-black transition-all duration-200">
+        <i class="fa-solid fa-bars text-base"></i>
+    </button>
+
+    <div id="nav-drawer-overlay" onclick="toggleNavDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="nav-drawer" class="fixed top-0 left-0 h-full w-72 bg-charcoal text-white z-50 transform -translate-x-full transition-transform duration-300 shadow-2xl border-r border-white/10 flex flex-col justify-between p-6">
+        <div>
+            <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-black border border-gold/50 flex items-center justify-center overflow-hidden">
+                        <img src="logo.jpg" alt="شعار الرشيد" class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden font-heading font-black text-gold text-lg">R</span>
+                    </div>
+                    <div>
+                        <div class="font-heading font-extrabold text-sm text-white">مكتب الرشيد للقانون</div>
+                        <div class="text-[11px] text-gold">تأسس عام ٢٠١١</div>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleNavDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="mt-6 space-y-2 text-sm font-heading font-bold">
+                <a href="#top" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-gray-200 hover:text-gold transition">
+                    <i class="fa-solid fa-house text-gold w-5 text-center"></i>
+                    <span>الرئيسية</span>
+                </a>
+                <a href="#about" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-gray-200 hover:text-gold transition">
+                    <i class="fa-solid fa-scale-balanced text-gold w-5 text-center"></i>
+                    <span>نبذة عن المكتب والرؤية</span>
+                </a>
+                <a href="#lawyers" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-gray-200 hover:text-gold transition">
+                    <i class="fa-solid fa-user-tie text-gold w-5 text-center"></i>
+                    <span>هيئة المحامين (٦)</span>
+                </a>
+                <a href="#services" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-gray-200 hover:text-gold transition">
+                    <i class="fa-solid fa-gavel text-gold w-5 text-center"></i>
+                    <span>مجالات العمل القانونية</span>
+                </a>
+                <a href="#methodology" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-gray-200 hover:text-gold transition">
+                    <i class="fa-solid fa-shield-halved text-gold w-5 text-center"></i>
+                    <span>القيم ومنهجية العمل</span>
+                </a>
+                <a href="#booking" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-gold/15 text-gold border border-gold/30 hover:bg-gold hover:text-charcoal transition">
+                    <i class="fa-solid fa-calendar-check w-5 text-center"></i>
+                    <span>حجز استشارة قانونية</span>
+                </a>
+                <a href="#contact" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-gray-200 hover:text-gold transition">
+                    <i class="fa-solid fa-address-card text-gold w-5 text-center"></i>
+                    <span>التواصل وساعات العمل</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 text-xs text-gray-400 space-y-2">
+            <div dir="ltr" class="text-right font-mono text-gray-300">+962 7 9664 4116</div>
+            <div dir="ltr" class="text-right font-mono text-gray-300">+962 7 9742 4297</div>
+            <p class="text-[11px] text-gray-500">عمّان - الدوار السابع - الأردن</p>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         1. HERO SECTION & ELEVATED VCARD HEADER
+    ====================================================================== -->
+    <header id="top" class="relative">
+        <!-- Dark Cover Banner with Watermark Scale -->
+        <div class="hero-pattern h-64 sm:h-72 w-full relative overflow-hidden">
+            <!-- Decorative Watermark Scale SVG -->
+            <svg class="absolute -left-10 -bottom-10 w-72 h-72 text-gold/10 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14 5H20V7H18.5L21.5 14C21.5 16.21 19.71 18 17.5 18C15.29 18 13.5 16.21 13.5 14L16.5 7H13V19H17V21H7V19H11V7H7.5L10.5 14C10.5 16.21 8.71 18 6.5 18C4.29 18 2.5 16.21 2.5 14L5.5 7H4V5H10L12 2ZM6.5 9.5L4.7 14H8.3L6.5 9.5ZM17.5 9.5L15.7 14H19.3L17.5 9.5Z"/>
+            </svg>
+
+            <!-- Top Status Pill -->
+            <div class="max-w-3xl mx-auto px-4 pt-5 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-gray-200 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span>المملكة الأردنية الهاشمية • تأسس عام ٢٠١١</span>
+                </span>
+
+                <a href="#booking" class="px-3.5 py-1.5 rounded-full bg-gold text-charcoal font-heading font-extrabold text-xs hover:bg-gold-light transition shadow-md">
+                    احجز استشارة
+                </a>
+            </div>
+        </div>
+
+        <!-- Elevated White Profile Card (Signature vCard Overlap) -->
+        <div class="max-w-xl mx-auto px-4 -mt-32 relative z-10">
+            <div class="bg-white rounded-3xl shadow-hero border border-gray-100 px-6 pt-16 pb-7 text-center relative">
+                <!-- Circular Centered Logo Badge -->
+                <div class="w-28 h-28 mx-auto -mt-28 mb-4 rounded-full bg-charcoal p-1.5 shadow-xl ring-4 ring-white flex items-center justify-center overflow-hidden">
+                    <img src="logo.jpg" alt="شعار مكتب الرشيد للقانون" class="w-full h-full object-cover rounded-full"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <div class="hidden w-full h-full rounded-full bg-charcoal border-2 border-gold/60 flex flex-col items-center justify-center">
+                        <span class="font-heading font-black text-gold text-4xl leading-none">R</span>
+                        <span class="text-[9px] text-gray-300 tracking-widest mt-0.5">LAW FIRM</span>
+                    </div>
+                </div>
+
+                <!-- Firm Title & Subtitle -->
+                <h1 class="font-heading text-2xl sm:text-3xl font-black text-charcoal tracking-tight">
+                    مكتب الرشيد للقانون
+                </h1>
+                <p class="font-heading text-sm sm:text-base font-bold text-gold-dark mt-1">
+                    للمحاماة والاستشارات القانونية والتحكيم
+                </p>
+                <p class="text-xs text-gray-500 mt-1.5">
+                    Al Rasheed Law Firm • تأسس عام ٢٠١١
+                </p>
+
+                <!-- Quick Circular Action Buttons (Signature vCard Row) -->
+                <div class="flex items-center justify-center gap-4 sm:gap-5 mt-6 pt-5 border-t border-gray-100">
                     <a href="https://wa.me/962796644116" target="_blank" rel="noopener" title="واتساب المكتب" class="group flex flex-col items-center gap-1.5">
-                        <span class="w-12 h-12 rounded-full bg-charcoal text-white flex items-center justify-center shadow-md group-hover:bg-emerald-600 group-hover:text-white transition-all duration-200">
+                        <span class="w-12 h-12 rounded-full bg-charcoal text-white flex items-center justify-center shadow-md group-hover:bg-emerald-600 transition-all duration-200">
                             <i class="fa-brands fa-whatsapp text-lg"></i>
                         </span>
                         <span class="text-[11px] font-bold text-gray-600 group-hover:text-charcoal">واتساب</span>
@@ -38,34 +232,375 @@
             </div>
         </div>
     </header>
-<!-- ... existing code ... -->
-                    <div class="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-300 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-info text-gold shrink-0"></i>
-                        <span>يمكنك إرسال تفاصيل الحجز مباشرة عبر واتساب المكتب أو البريد الإلكتروني لتأكيد الموعد فوراً.</span>
+
+    <!-- =====================================================================
+         2. DARK CHARCOAL SECTION: ABOUT, VISION, MISSION & HEADQUARTERS
+    ====================================================================== -->
+    <section id="about" class="mt-10 bg-charcoal text-white py-14 px-4 relative overflow-hidden">
+        <!-- Subtle Background Scale Watermark -->
+        <svg class="absolute right-0 top-10 w-96 h-96 text-white/[0.03] pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14 5H20V7H18.5L21.5 14C21.5 16.21 19.71 18 17.5 18C15.29 18 13.5 16.21 13.5 14L16.5 7H13V19H17V21H7V19H11V7H7.5L10.5 14C10.5 16.21 8.71 18 6.5 18C4.29 18 2.5 16.21 2.5 14L5.5 7H4V5H10L12 2Z"/>
+        </svg>
+
+        <div class="max-w-3xl mx-auto relative z-10 space-y-10">
+            <!-- Section Header -->
+            <div class="text-center">
+                <span class="text-xs font-bold tracking-wider text-gold uppercase">نبذة تعريفية</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white mt-1">عن مكتب الرشيد للقانون</h2>
+                <div class="w-12 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- About Text -->
+            <div class="bg-charcoal-light/90 border border-white/10 rounded-3xl p-6 sm:p-8 leading-relaxed text-gray-200 text-sm sm:text-base space-y-4">
+                <p>
+                    يُعد <strong class="text-gold">مكتب الرشيد للقانون والمحاماة والاستشارات القانونية والتحكيم</strong> من مكاتب المحاماة التي تأسست عام <strong class="text-white">٢٠١١</strong> في المملكة الأردنية الهاشمية، ويقدّم خدمات قانونية متكاملة في مختلف مجالات المحاماة والاستشارات القانونية والترافع والتحكيم ومتابعة القضايا والنزاعات بمختلف أنواعها أمام الجهات القضائية المختصة.
+                </p>
+                <p>
+                    ومنذ تأسيسه يحرص المكتب على ترسيخ مكانته المهنية من خلال تقديم خدمات قانونية تستند إلى المعرفة التشريعية والخبرة العملية والدراسة المتأنية للوقائع والمستندات والتحليل القانوني الدقيق، بما يسهم في حماية حقوق الموكلين ومصالحهم ومساعدتهم على اتخاذ القرارات المناسبة وفقاً لأحكام القانون، ويضم المكتب فريقاً من المحامين ذوي الكفاءات القانونية المتنوعة يجمعهم الالتزام بأصول المهنة والحرص على جودة العمل والاهتمام بتفاصيل القضايا والملفات التي يتولاها المكتب.
+                </p>
+
+                <!-- Key Highlights Stats Row -->
+                <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 text-center">
+                    <div class="p-3 rounded-2xl bg-black/40">
+                        <div class="font-heading font-black text-xl sm:text-2xl text-gold">٢٠١١</div>
+                        <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">عام التأسيس</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-black/40">
+                        <div class="font-heading font-black text-xl sm:text-2xl text-gold">٦</div>
+                        <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">محامين ومستشارين</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-black/40">
+                        <div class="font-heading font-black text-xl sm:text-2xl text-gold">٣٠٠ م²</div>
+                        <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">مساحة المقر المهني</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vision & Mission Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="bg-charcoal-light border border-white/10 rounded-3xl p-6">
+                    <div class="w-11 h-11 rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-eye text-lg"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-extrabold text-white mb-2">رؤيتنا</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        أن يكون مكتب الرشيد للقانون من المكاتب القانونية المتميزة والموثوقة في المملكة الأردنية الهاشمية، وأن يشكل مرجعاً مهنياً في تقديم خدمات المحاماة والاستشارات القانونية والتحكيم من خلال الكفاءة القانونية وجودة الأداء والقدرة على التعامل مع مختلف القضايا والنزاعات بكفاءة ومسؤولية.
+                    </p>
+                </div>
+
+                <div class="bg-charcoal-light border border-white/10 rounded-3xl p-6">
+                    <div class="w-11 h-11 rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-bullseye text-lg"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-extrabold text-white mb-2">رسالتنا</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        تقديم خدمات قانونية متكاملة تقوم على المعرفة القانونية والتحليل الدقيق والتخطيط السليم والالتزام المهني، والعمل المستمر على حماية حقوق الموكلين ومصالحهم وتوفير الدعم القانوني اللازم للأفراد والشركات والمؤسسات في مختلف المسائل والنزاعات القانونية.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Headquarters & Commitment -->
+            <div class="bg-black/40 border border-gold/25 rounded-3xl p-6 sm:p-7 space-y-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-gold text-charcoal flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-base sm:text-lg text-white">المقر والإمكانيات المكتبية</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-1">
+                            يمتلك مكتب الرشيد للقانون مقراً مهنياً تبلغ مساحته نحو <strong class="text-gold">٣٠٠ متر مربع</strong> جرى تنظيمه بما يتناسب مع طبيعة العمل القانوني ومتطلباته المهنية والإدارية، ويضم عدداً من المكاتب المخصصة للمحامين والعمل الإداري إضافة إلى قاعات اجتماعات مهيأة لعقد الاجتماعات المهنية والقانونية والتحكيمية.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-base sm:text-lg text-white">التزامنا تجاه موكلينا</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-1">
+                            يؤمن مكتب الرشيد للقانون بأن العمل القانوني مسؤولية مهنية تتطلب المعرفة والدقة والالتزام، وأن العلاقة مع الموكل تقوم على الثقة المتبادلة والسرية والوضوح في تقديم الرأي القانوني والمتابعة الجادة للدعاوى والملفات.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. TEAM OF 6 LAWYERS SECTION
+    ====================================================================== -->
+    <section id="lawyers" class="py-14 px-4 max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold text-gold-dark tracking-wider">هيئة المكتب</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-charcoal mt-1">فريق المحامين والمستشارين</h2>
+            <div class="w-12 h-1 bg-charcoal mx-auto mt-3 rounded-full"></div>
+            <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">
+                يضم مكتب الرشيد للقانون فريقاً من الأساتذة المحامين ذوي الخبرة والكفاءة بما يتيح توزيع الملفات وفق طبيعة كل قضية واختصاصها ومتابعتها بمهنية واهتمام.
+            </p>
+        </div>
+
+        <!-- Lawyers Grid Rendered via JS -->
+        <div id="lawyers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Lawyer Full Biography Modal -->
+    <div id="lawyer-modal" onclick="if(event.target===this) closeLawyerModal()"
+        class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-gray-100 p-6 sm:p-8 relative">
+            <button type="button" onclick="closeLawyerModal()" aria-label="إغلاق"
+                class="absolute top-5 left-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-charcoal hover:text-white flex items-center justify-center text-gray-600 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-4 pb-5 border-b border-gray-100">
+                <div id="modal-avatar" class="w-20 h-20 rounded-2xl bg-charcoal border-2 border-gold/50 overflow-hidden shrink-0 shadow-md"></div>
+                <div>
+                    <span id="modal-since" class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-gold-dark text-xs font-bold mb-1"></span>
+                    <h3 id="modal-name" class="font-heading text-lg sm:text-xl font-extrabold text-charcoal leading-snug"></h3>
+                    <p id="modal-role" class="text-xs sm:text-sm font-bold text-gray-500 mt-0.5"></p>
+                </div>
+            </div>
+
+            <div id="modal-bio" class="mt-5 space-y-3 text-xs sm:text-sm text-gray-700 leading-relaxed"></div>
+
+            <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+                <button type="button" onclick="closeLawyerModal()"
+                    class="py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-charcoal font-bold text-xs transition">
+                    إغلاق
+                </button>
+                <button id="modal-book-btn" type="button"
+                    class="py-2.5 px-5 rounded-xl bg-charcoal hover:bg-black text-white font-bold text-xs flex items-center gap-2 transition">
+                    <i class="fa-solid fa-calendar-check text-gold"></i>
+                    <span>حجز استشارة مع المحامي</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         4. PRACTICE AREAS, VALUES & METHODOLOGY
+    ====================================================================== -->
+    <section id="services" class="py-12 px-4 max-w-4xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-card border border-gray-100 p-6 sm:p-9">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-gold-dark">التغطية القضائية والقانونية</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-charcoal mt-1">مجالات العمل والخدمات القانونية</h2>
+                <div class="w-12 h-1 bg-charcoal mx-auto mt-3 rounded-full"></div>
+                <p class="text-xs text-gray-500 mt-2">اضغط على أي مجال للاطلاع على تفاصيل الخدمات المقدمة</p>
+            </div>
+
+            <!-- 9 Services Accordion Grid -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+    </section>
+
+    <!-- Values & Methodology Section -->
+    <section id="methodology" class="py-8 px-4 max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Values -->
+            <div class="bg-white rounded-3xl shadow-card border border-gray-100 p-6 sm:p-7">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-charcoal text-gold flex items-center justify-center">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-extrabold text-charcoal">قيمنا ومبادئنا المهنية</h3>
+                </div>
+                <ul class="space-y-3 text-xs sm:text-sm text-gray-700">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-gold-dark mt-1 shrink-0"></i>
+                        <span><strong>الكفاءة:</strong> خدمات قانونية مدروسة تستند إلى المعرفة العميقة بالقانون.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-gold-dark mt-1 shrink-0"></i>
+                        <span><strong>النزاهة والأمانة:</strong> الالتزام التام بالمبادئ الأخلاقية والمهنية.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-gold-dark mt-1 shrink-0"></i>
+                        <span><strong>السرية والخصوصية:</strong> المحافظة التامة على سرية المعلومات والوثائق.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-gold-dark mt-1 shrink-0"></i>
+                        <span><strong>الدقة والاهتمام بالتفاصيل:</strong> دراسة الوقائع والمستندات بعناية فائقة.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-gold-dark mt-1 shrink-0"></i>
+                        <span><strong>الالتزام والعمل الجماعي:</strong> متابعة الملفات بجدية وتعاون كامل بين أعضاء الفريق.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-gold-dark mt-1 shrink-0"></i>
+                        <span><strong>الشفافية والتواصل:</strong> الحرص على وضوح الرأي القانوني وإطلاع الموكل أولاً بأول.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Methodology -->
+            <div class="bg-white rounded-3xl shadow-card border border-gray-100 p-6 sm:p-7">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-charcoal text-gold flex items-center justify-center">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-extrabold text-charcoal">منهجية العمل في القضايا</h3>
+                </div>
+                <ol class="space-y-3 text-xs sm:text-sm text-gray-700">
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-charcoal text-gold font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">١</span>
+                        <span><strong>دراسة الوقائع والمستندات:</strong> فحص شامل لكافة الأوراق والبينات المقدمة من الموكل.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-charcoal text-gold font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">٢</span>
+                        <span><strong>تحديد المسائل القانونية:</strong> حصر النقاط الجوهرية ذات الصلة بالنزاع أو المعاملة.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-charcoal text-gold font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">٣</span>
+                        <span><strong>تحليل التشريعات والأحكام:</strong> مراجعة النصوص القانونية والاجتهادات القضائية الواجبة التطبيق.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-charcoal text-gold font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">٤</span>
+                        <span><strong>وضع التصور وإعداد اللوائح:</strong> صياغة المذكرات واللوائح القانونية اللازمة لمباشرة الإجراءات.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-charcoal text-gold font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">٥</span>
+                        <span><strong>المتابعة المستمرة:</strong> متابعة مجريات الملف أمام الجهات المختصة وإطلاع الموكل على المستجدات.</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CONSULTATION BOOKING SECTION
+    ====================================================================== -->
+    <section id="booking" class="py-12 px-4 max-w-2xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-card border border-gray-100 p-6 sm:p-9">
+            <div class="text-center mb-7">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-bold">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>خدمة المواعيد الإلكترونية</span>
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-charcoal mt-2">حجز استشارة قانونية</h2>
+                <div class="w-12 h-1 bg-charcoal mx-auto mt-3 rounded-full"></div>
+                <p class="text-xs sm:text-sm text-gray-500 mt-2">اختر المحامي ومجال الاستشارة والموعد المناسب لإرسال طلبك مباشرة إلى المكتب</p>
+            </div>
+
+            <form id="consultation-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="client-name" class="block text-xs font-bold text-charcoal mb-1.5">الاسم الكامل للموكل *</label>
+                        <input type="text" id="client-name" required placeholder="أدخل اسمك الكامل"
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-charcoal focus:bg-white focus:outline-none text-sm transition">
+                    </div>
+                    <div>
+                        <label for="client-phone" class="block text-xs font-bold text-charcoal mb-1.5">رقم الهاتف / الواتساب *</label>
+                        <input type="tel" id="client-phone" required dir="ltr" placeholder="079XXXXXXX"
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-charcoal focus:bg-white focus:outline-none text-sm text-right transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="lawyer-select" class="block text-xs font-bold text-charcoal mb-1.5">المحامي المطلوب</label>
+                        <select id="lawyer-select"
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-charcoal focus:bg-white focus:outline-none text-sm transition">
+                            <option value="تحديد تلقائي حسب الاختصاص">تحديد تلقائي حسب اختصاص القضية</option>
+                            <option value="الأستاذ المحامي محمد داود شعبان">الأستاذ المحامي محمد داود شعبان</option>
+                            <option value="الدكتور المحامي أيمن موسى الشديفات">الدكتور المحامي أيمن موسى الشديفات</option>
+                            <option value="الأستاذ المحامي محمد سلام الشواورة">الأستاذ المحامي محمد سلام الشواورة</option>
+                            <option value="الأستاذة المحامية سوسن زكي الشحروري">الأستاذة المحامية سوسن زكي الشحروري</option>
+                            <option value="الأستاذ المحامي زيد ذياب المناصير">الأستاذ المحامي زيد ذياب المناصير</option>
+                            <option value="الأستاذ المحامي عامر زايد السلايطة">الأستاذ المحامي عامر زايد السلايطة</option>
+                        </select>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
-                        <a id="receipt-wa1-btn" href="#" target="_blank" rel="noopener"
-                            class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span dir="ltr">واتساب (+962 7 9664 4116)</span>
-                        </a>
-                        <a id="receipt-wa2-btn" href="#" target="_blank" rel="noopener"
-                            class="py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span dir="ltr">واتساب (+962 7 9742 4297)</span>
-                        </a>
-                        <a id="receipt-mailto-btn" href="#"
-                            class="py-3 px-4 rounded-xl bg-gold text-charcoal hover:bg-gold-light font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>إرسال عبر البريد الإلكتروني</span>
-                        </a>
-                        <button type="button" onclick="copyBookingDetails()"
-                            class="py-3 px-4 rounded-xl bg-white text-charcoal hover:bg-gray-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>نسخ تفاصيل الحجز</span>
-                        </button>
+                    <div>
+                        <label for="service-select" class="block text-xs font-bold text-charcoal mb-1.5">مجال الاستشارة *</label>
+                        <select id="service-select" required
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-charcoal focus:bg-white focus:outline-none text-sm transition">
+                            <option value="استشارة قانونية وصياغة عقود">استشارة قانونية وصياغة عقود</option>
+                            <option value="القضايا التجارية وقانون الشركات">القضايا التجارية وقانون الشركات</option>
+                            <option value="القضايا العقارية والملكية">القضايا العقارية والملكية</option>
+                            <option value="التحكيم وتسوية النزاعات">التحكيم وتسوية النزاعات</option>
+                            <option value="القضايا المدنية والحقوقية">القضايا المدنية والحقوقية</option>
+                            <option value="القضايا العمالية وعلاقات العمل">القضايا العمالية وعلاقات العمل</option>
+                            <option value="القضايا الجزائية">القضايا الجزائية</option>
+                            <option value="القضايا التنفيذية والمطالبات المالية">القضايا التنفيذية والمطالبات المالية</option>
+                        </select>
                     </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="consult-date" class="block text-xs font-bold text-charcoal mb-1.5">التاريخ المفضّل *</label>
+                        <input type="date" id="consult-date" required
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-charcoal focus:bg-white focus:outline-none text-sm transition">
+                    </div>
+                    <div>
+                        <label for="consult-time" class="block text-xs font-bold text-charcoal mb-1.5">الفترة المفضّلة</label>
+                        <select id="consult-time"
+                            class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-charcoal focus:bg-white focus:outline-none text-sm transition">
+                            <option value="صباحاً (٩:٠٠ ص – ١٢:٠٠ م)">صباحاً (٩:٠٠ ص – ١٢:٠٠ م)</option>
+                            <option value="ظهراً (١٢:٠٠ م – ٢:٣٠ م)">ظهراً (١٢:٠٠ م – ٢:٣٠ م)</option>
+                            <option value="مساءً (٢:٣٠ م – ٥:٠٠ م)">مساءً (٢:٣٠ م – ٥:٠٠ م)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="consult-notes" class="block text-xs font-bold text-charcoal mb-1.5">ملخص مختصر لموضوع الاستشارة (اختياري)</label>
+                    <textarea id="consult-notes" rows="3" placeholder="اكتب نبذة موجزة عن استفسارك القانوني..."
+                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-charcoal focus:bg-white focus:outline-none text-sm transition"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-charcoal hover:bg-black text-white font-heading font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-paper-plane text-gold"></i>
+                    <span>تأكيد طلب الاستشارة وإصدار الإيصال</span>
+                </button>
+            </form>
+
+            <!-- Booking Receipt Box (Hidden Until Submitted) -->
+            <div id="booking-receipt" class="hidden mt-7 p-6 rounded-3xl bg-charcoal text-white border border-gold/40 shadow-xl">
+                <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-base text-white">تم تجهيز طلب الاستشارة</h3>
+                            <p class="text-[11px] text-gray-400">رقم المرجع: <span id="receipt-ref" class="text-gold font-mono font-bold"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="receipt-details" class="mt-4 space-y-2 text-xs sm:text-sm text-gray-200"></div>
+
+                <div class="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-300 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-gold shrink-0"></i>
+                    <span>اضغط على أحد أزرار الإرسال أدناه لإرسال تفاصيل الحجز مباشرة إلى واتساب أو بريد المكتب لتأكيد الموعد.</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+                    <a id="receipt-wa1-btn" href="#" target="_blank" rel="noopener"
+                        class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span dir="ltr">واتساب (+962 7 9664 4116)</span>
+                    </a>
+                    <a id="receipt-wa2-btn" href="#" target="_blank" rel="noopener"
+                        class="py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span dir="ltr">واتساب (+962 7 9742 4297)</span>
+                    </a>
+                    <a id="receipt-mailto-btn" href="#"
+                        class="py-3 px-4 rounded-xl bg-gold text-charcoal hover:bg-gold-light font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>إرسال عبر البريد الإلكتروني</span>
+                    </a>
+                    <button type="button" onclick="copyBookingDetails()"
+                        class="py-3 px-4 rounded-xl bg-white text-charcoal hover:bg-gray-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>نسخ تفاصيل الحجز</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -75,7 +610,7 @@
          6. CONTACT, QR CODE & OFFICE HOURS SECTION (Signature vCard Cards)
     ====================================================================== -->
     <section id="contact" class="px-4 max-w-xl mx-auto space-y-12 pb-10">
-        
+
         <!-- Contact Cards -->
         <div>
             <div class="text-center mb-6">
@@ -179,10 +714,10 @@
 
             <div class="bg-white rounded-3xl shadow-card border border-gray-100 p-7 text-center relative mt-8">
                 <!-- Centered Top Logo Badge -->
-                <div class="w-16 h-16 mx-auto -mt-14 mb-4 rounded-full bg-white p-1 shadow-lg ring-4 ring-charcoal/10 flex items-center justify-center overflow-hidden">
-                    <img src="logo.jpg" alt="شعار الرشيد" class="w-full h-full object-contain rounded-full"
+                <div class="w-16 h-16 mx-auto -mt-14 mb-4 rounded-full bg-charcoal p-1 shadow-lg ring-4 ring-white flex items-center justify-center overflow-hidden">
+                    <img src="logo.jpg" alt="شعار الرشيد" class="w-full h-full object-cover rounded-full"
                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                    <div class="hidden w-full h-full rounded-full bg-charcoal border border-gold/50 flex items-center justify-center font-heading font-black text-white text-2xl">
+                    <div class="hidden w-full h-full rounded-full bg-charcoal border border-gold/50 flex items-center justify-center font-heading font-black text-gold text-2xl">
                         R
                     </div>
                 </div>
@@ -190,7 +725,6 @@
                 <!-- High-Res Canvas QR Code Container -->
                 <div class="w-60 h-60 mx-auto p-3 bg-white border-2 border-gray-100 rounded-2xl relative flex items-center justify-center shadow-inner">
                     <canvas id="qr-final-canvas" width="480" height="480" class="w-full h-full rounded-xl"></canvas>
-                    <!-- Hidden container used by QRCode.js before compositing logo onto canvas -->
                     <div id="qr-hidden-generator" class="hidden"></div>
                 </div>
 
@@ -199,7 +733,6 @@
                     https://y0uy5.github.io/alrashed-law/
                 </div>
 
-                <!-- QR Action Buttons: Download PNG & Copy Link -->
                 <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
                     <button type="button" onclick="downloadQRCode()"
                         class="py-2.5 px-4 rounded-xl bg-charcoal hover:bg-black text-white font-heading font-bold text-xs flex items-center gap-2 shadow-sm transition">
@@ -214,15 +747,88 @@
                 </div>
             </div>
         </div>
+
+        <!-- Business Hours Schedule (Signature vCard Table) -->
+        <div>
+            <div class="text-center mb-6">
+                <h2 class="font-heading text-2xl font-extrabold text-charcoal">ساعات العمل</h2>
+                <div class="w-10 h-1 bg-charcoal mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-card border border-gray-100 overflow-hidden">
+                <div class="divide-y divide-gray-100 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between px-6 py-3.5">
+                        <span class="font-bold text-charcoal">الأحد</span>
+                        <span class="text-gray-600 font-medium">٩:٠٠ صباحاً – ٥:٠٠ مساءً</span>
+                    </div>
+                    <div class="flex items-center justify-between px-6 py-3.5">
+                        <span class="font-bold text-charcoal">الإثنين</span>
+                        <span class="text-gray-600 font-medium">٩:٠٠ صباحاً – ٥:٠٠ مساءً</span>
+                    </div>
+                    <div class="flex items-center justify-between px-6 py-3.5">
+                        <span class="font-bold text-charcoal">الثلاثاء</span>
+                        <span class="text-gray-600 font-medium">٩:٠٠ صباحاً – ٥:٠٠ مساءً</span>
+                    </div>
+                    <div class="flex items-center justify-between px-6 py-3.5">
+                        <span class="font-bold text-charcoal">الأربعاء</span>
+                        <span class="text-gray-600 font-medium">٩:٠٠ صباحاً – ٥:٠٠ مساءً</span>
+                    </div>
+                    <div class="flex items-center justify-between px-6 py-3.5">
+                        <span class="font-bold text-charcoal">الخميس</span>
+                        <span class="text-gray-600 font-medium">٩:٠٠ صباحاً – ٥:٠٠ مساءً</span>
+                    </div>
+                    <div class="flex items-center justify-between px-6 py-3.5 bg-gray-50/70">
+                        <span class="font-bold text-gray-500">الجمعة</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 font-bold text-xs">مغلق</span>
+                    </div>
+                    <div class="flex items-center justify-between px-6 py-3.5 bg-gray-50/70">
+                        <span class="font-bold text-gray-500">السبت</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold text-xs">بموعد مسبق</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
-<!-- ... existing code ... -->
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-gray-400 pb-6 px-4">
+        <p>© ٢٠٢٦ مكتب الرشيد للقانون والمحاماة والاستشارات القانونية والتحكيم. جميع الحقوق محفوظة.</p>
+    </footer>
+
     <!-- =====================================================================
-         JAVASCRIPT LOGIC & DATA
+         FIXED BOTTOM ACTION BAR (Signature vCard Bottom Bar)
+    ====================================================================== -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-3 shadow-2xl">
+        <div class="max-w-xl mx-auto flex items-center gap-2.5">
+            <a href="#booking"
+                class="flex-1 py-3 px-4 rounded-2xl bg-charcoal hover:bg-black text-white font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition">
+                <i class="fa-solid fa-calendar-check text-gold"></i>
+                <span>احجز استشارة الآن</span>
+            </a>
+            <a href="https://wa.me/962796644116" target="_blank" rel="noopener" aria-label="واتساب"
+                class="w-12 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-md transition shrink-0">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+            </a>
+            <a href="tel:+962796644116" aria-label="اتصال"
+                class="w-12 h-12 rounded-2xl bg-gold hover:bg-gold-light text-charcoal flex items-center justify-center shadow-md transition shrink-0">
+                <i class="fa-solid fa-phone text-base"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-charcoal text-white px-5 py-3 rounded-full shadow-2xl border border-gold/40 text-xs font-bold">
+        <i class="fa-solid fa-circle-check text-gold"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC & COMPLETE OFFICIAL DATA
     ====================================================================== -->
     <script>
         const LIVE_SITE_URL = "https://y0uy5.github.io/alrashed-law/";
 
-        // 1. Official Data for All 6 Lawyers with Multi-Candidate GitHub Filename Resolvers
+        // 1. Official Data for All 6 Lawyers
         const lawyersData = [
             {
                 id: 1,
@@ -241,9 +847,9 @@
                 tags: ["التحكيم التجاري الدولي", "الشركات والاستثمار", "العقارات"],
                 shortBio: "خبرة واسعة تمتد لأكثر من ٢٠ عاماً في الأردن والإمارات، ومستشار قانوني للسفارة الكويتية ولأكبر المؤسسات والشركات.",
                 fullBio: [
-                    "محامٍ ومستشار قانوني ومحكّم تجاري دولي يزاول مهنة المحاماة منذ عام ٢٠٠٥، ويتمتع بخبرة مهنية واسعة في المملكة الأردنية الهاشمية ودولة الإمارات العربية المتحدة في مجالات القانون التجاري، قانون الشركات، العقارات، الاستثمار، القضايا المالية والمصرفية والعمالية والجزائية.",
+                    "محامٍ ومستشار قانوني ومحكّم تجاري دولي يزاول مهنة المحاماة منذ عام ٢٠٠٥، ويتمتع بخبرة مهنية واسعة في المملكة الأردنية الهاشمية ودولة الإمارات العربية المتحدة في مجالات القانون التجاري، قانون الشركات، العقارات، الاستثمار، القضايا المالية والمصرفية والعمالية والجزائية والتحكيم التجاري الدولي.",
                     "عمل محامياً ومستشاراً قانونياً للسفارة الكويتية لأكثر من عشرة أعوام، وتولى منصب المحامي الأول لمكتب معالي وزير العدل ورئيس المجلس القضائي السيد راتب الوزني، كما يعمل مستشاراً ومحاضراً في قانون المالكين والمستأجرين والملكية العقارية.",
-                    "قدّم الخدمات والاستشارات القانونية لنخبة من كبرى الشركات والمؤسسات، من أبرزها: شركة إعمار، شركة المنارة للتأمين، مكتب الهرمودي في أبوظبي (ومن بينهم السيد محمد رسول الهرمودي)، مستشفى ابن الهيثم، الشركة الأولى للتمويل، جامعة العلوم التطبيقية، شركات عاملة في الأسهم والبورصة وهيئة الأوراق المالية، شركة النواة، شركة الضيعة، وعدد من شركات الشايع ومدارس الاتحاد."
+                    "تعامل وقدّم الاستشارات القانونية لنخبة من كبرى الشركات والمؤسسات، من أبرزها: شركة إعمار، شركة المنارة للتأمين، مكتب الهرمودي في أبوظبي (ومن بينهم السيد محمد رسول الهرمودي)، الشركات والمؤسسات العاملة في الاستثمار وبناء الأبراج والمشاريع العقارية في الإمارات، مستشفى ابن الهيثم، الشركة الأولى للتمويل، جامعة العلوم التطبيقية، شركات عاملة في الأسهم والبورصة وهيئة الأوراق المالية، شركة النواة، شركة الضيعة، مدارس الاتحاد، وعدد من شركات الشايع."
                 ]
             },
             {
@@ -264,7 +870,7 @@
                 shortBio: "حاصل على درجة الدكتوراة في القانون الدولي، بخبرة متميزة في الأردن والإمارات في القضايا التجارية والاستثمارية والتحكيم.",
                 fullBio: [
                     "حاصل على درجة الدكتوراة في القانون الدولي ويزاول مهنة المحاماة منذ عام ٢٠١١، ويتمتع بخبرة مهنية واسعة في مجالات القانون التجاري وقانون الشركات والعقارات والاستثمار والقضايا المالية والعمالية والجزائية والتحكيم التجاري الدولي.",
-                    "يمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية ودولة الإمارات العربية المتحدة من خلال العمل وتقديم الخدمات والاستشارات القانونية لعدد من الشركات والمؤسسات الكبرى، إلى جانب تمثيل ومتابعة مصالح رجال الأعمال والمستثمرين وأصحاب المشاريع."
+                    "يمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية ودولة الإمارات العربية المتحدة من خلال العمل وتقديم الخدمات والاستشارات القانونية لعدد من الشركات والمؤسسات الكبرى، إلى جانب تمثيل ومتابعة مصالح رجال الأعمال والمستثمرين وأصحاب المشاريع وما يرتبط بأعمالهم من معاملات ومنازعات وقضايا قانونية."
                 ]
             },
             {
@@ -286,7 +892,7 @@
                 shortBio: "خبرة واسعة في القانون التجاري وقانون الشركات والعقارات والاستثمار وتمثيل الشركات والمستثمرين.",
                 fullBio: [
                     "يزاول مهنة المحاماة منذ عام ٢٠١١ ويتمتع بخبرة مهنية واسعة في مجالات القانون التجاري وقانون الشركات والعقارات والاستثمار والقضايا المالية والعمالية والجزائية.",
-                    "يمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية من خلال العمل وتقديم الخدمات والاستشارات القانونية لعدد من الشركات والمؤسسات الكبرى، إلى جانب تمثيل ومتابعة مصالح رجال الأعمال والمستثمرين وأصحاب المشاريع وما يرتبط بأعمالهم من معاملات ومنازعات قانونية."
+                    "يمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية من خلال العمل وتقديم الخدمات والاستشارات القانونية لعدد من الشركات والمؤسسات الكبرى، إلى جانب تمثيل ومتابعة مصالح رجال الأعمال والمستثمرين وأصحاب المشاريع وما يرتبط بأعمالهم من معاملات ومنازعات وقضايا قانونية."
                 ]
             },
             {
@@ -308,7 +914,7 @@
                 shortBio: "خبرة مهنية واسعة في القانون التجاري وقانون الشركات والعقارات والاستثمار والقضايا المالية والعمالية والجزائية.",
                 fullBio: [
                     "تزاول مهنة المحاماة منذ عام ٢٠١٢ وتتمتع بخبرة مهنية واسعة في مجالات القانون التجاري وقانون الشركات والعقارات والاستثمار والقضايا المالية والعمالية والجزائية.",
-                    "تمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية من خلال تقديم الخدمات والاستشارات القانونية للشركات والمؤسسات الكبرى، ومتابعة مصالح رجال الأعمال والمستثمرين وأصحاب المشاريع أمام مختلف الجهات القضائية."
+                    "تمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية من خلال العمل وتقديم الخدمات والاستشارات القانونية لعدد من الشركات والمؤسسات الكبرى، إلى جانب تمثيل ومتابعة مصالح رجال الأعمال والمستثمرين وأصحاب المشاريع وما يرتبط بأعمالهم من معاملات ومنازعات وقضايا قانونية."
                 ]
             },
             {
@@ -329,7 +935,7 @@
                 shortBio: "خبرة واسعة في القانون التجاري وقانون الشركات والعقارات والاستثمار والقضايا المالية والعمالية والجزائية.",
                 fullBio: [
                     "يزاول مهنة المحاماة منذ عام ٢٠١٦ ويتمتع بخبرة مهنية واسعة في مجالات القانون التجاري وقانون الشركات والعقارات والاستثمار والقضايا المالية والعمالية والجزائية.",
-                    "يمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية في تقديم الاستشارات القانونية والتمثيل القضائي للشركات والمؤسسات الكبرى ورجال الأعمال والمستثمرين."
+                    "يمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية من خلال العمل وتقديم الخدمات والاستشارات القانونية لعدد من الشركات والمؤسسات الكبرى، إلى جانب تمثيل ومتابعة مصالح رجال الأعمال والمستثمرين وأصحاب المشاريع وما يرتبط بأعمالهم من معاملات ومنازعات وقضايا قانونية."
                 ]
             },
             {
@@ -350,27 +956,85 @@
                 shortBio: "خبرة مهنية في القانون التجاري وقانون الشركات والعقارات والاستثمار والقضايا المالية والعمالية والجزائية.",
                 fullBio: [
                     "يزاول مهنة المحاماة منذ عام ٢٠٢١ ويتمتع بخبرة مهنية واسعة في مجالات القانون التجاري وقانون الشركات والعقارات والاستثمار والقضايا المالية والعمالية والجزائية.",
-                    "يمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية من خلال العمل وتقديم الخدمات والاستشارات القانونية للشركات والمؤسسات ومتابعة معاملات ومنازعات رجال الأعمال والمستثمرين."
+                    "يمتلك خبرة عملية متميزة في المملكة الأردنية الهاشمية من خلال العمل وتقديم الخدمات والاستشارات القانونية لعدد من الشركات والمؤسسات الكبرى، إلى جانب تمثيل ومتابعة مصالح رجال الأعمال والمستثمرين وأصحاب المشاريع وما يرتبط بأعمالهم من معاملات ومنازعات وقضايا قانونية."
                 ]
             }
         ];
 
         // 2. Official 9 Practice Areas Data
-<!-- ... existing code ... -->
+        const servicesData = [
+            {
+                icon: "fa-scale-balanced",
+                title: "المحاماة والترافع أمام المحاكم",
+                desc: "تمثيل الموكلين ومتابعة دعاواهم وإجراءات التقاضي والمرافعة أمام مختلف المحاكم والجهات القضائية في المملكة الأردنية الهاشمية."
+            },
+            {
+                icon: "fa-landmark",
+                title: "القضايا المدنية والحقوقية",
+                desc: "متابعة الدعاوى المدنية والحقوقية والمطالبات المالية والتعويضات والمسؤولية المدنية والنزاعات المتعلقة بالالتزامات والحقوق."
+            },
+            {
+                icon: "fa-briefcase",
+                title: "القضايا التجارية وقانون الشركات",
+                desc: "تأسيس الشركات ومتابعة شؤونها القانونية، المعاملات التجارية، والنزاعات التجارية والتعاقدية."
+            },
+            {
+                icon: "fa-users-gear",
+                title: "القضايا العمالية وعلاقات العمل",
+                desc: "متابعة القضايا والنزاعات العمالية وتقديم الاستشارات القانونية المتعلقة بعقود وعلاقات العمل وحقوق العمال وأصحاب العمل."
+            },
+            {
+                icon: "fa-gavel",
+                title: "القضايا الجزائية والدفاع القانوني",
+                desc: "خدمات التمثيل والدفاع القانوني في القضايا الجزائية ومتابعة الإجراءات أمام النيابة العامة والمحاكم الجزائية المختصة."
+            },
+            {
+                icon: "fa-building",
+                title: "القضايا العقارية والملكية",
+                desc: "متابعة المنازعات العقارية والحقوق المتعلقة بالأموال غير المنقولة وقضايا المالكين والمستأجرين."
+            },
+            {
+                icon: "fa-file-invoice-dollar",
+                title: "القضايا التنفيذية والمطالبات المالية",
+                desc: "متابعة المطالبات المالية وتحصيل الحقوق ومباشرة إجراءات التنفيذ أمام دوائر التنفيذ المختصة."
+            },
+            {
+                icon: "fa-handshake-angle",
+                title: "التحكيم وتسوية النزاعات",
+                desc: "الخدمات المرتبطة باتفاقيات التحكيم وإجراءات التحكيم التجاري المحلي والدولي وتمثيل الموكلين في النزاعات التحكيمية."
+            },
             {
                 icon: "fa-file-contract",
                 title: "الاستشارات وصياغة ومراجعة العقود",
-                desc: "تقديم الاستشارات القانونية للأفراد والشركات وإعداد وصياغة ومراجعة العقود والاتفاقيات والوثائق القانونية المختلفة."
+                desc: "تقديم الاستشارات القانونية للأفراد والشركات والمؤسسات وإعداد وصياغة ومراجعة العقود والاتفاقيات والوثائق القانونية المختلفة."
             }
         ];
 
-        // Bulletproof Progressive Image Loader (handles Arabic spaces, encodeURI, case extensions, and graceful monogram fallback)
+        // Navigation Drawer Toggle
+        function toggleNavDrawer() {
+            const drawer = document.getElementById('nav-drawer');
+            const overlay = document.getElementById('nav-drawer-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Progressive Image Loader for Arabic & English Filenames on GitHub Pages
         function loadLawyerPortrait(imgElement, candidates, fallbackElement) {
             const expandedQueue = [];
             candidates.forEach(file => {
                 expandedQueue.push(file);
+                expandedQueue.push("./" + file);
                 const encoded = encodeURI(file);
-                if (encoded !== file) expandedQueue.push(encoded);
+                if (encoded !== file) {
+                    expandedQueue.push(encoded);
+                    expandedQueue.push("./" + encoded);
+                }
             });
 
             let attemptIndex = 0;
@@ -397,7 +1061,7 @@
             tryNextSource();
         }
 
-        // Render Lawyers Cards with Portrait Photos (object-cover object-top + graceful fallback)
+        // Render Lawyers Grid
         function renderLawyers() {
             const grid = document.getElementById('lawyers-grid');
             grid.innerHTML = lawyersData.map(lawyer => `
@@ -453,7 +1117,6 @@
                 </div>
             `).join('');
 
-            // Trigger progressive portrait resolution for each lawyer card
             lawyersData.forEach(lawyer => {
                 const imgEl = document.getElementById(`lawyer-img-${lawyer.id}`);
                 const fbEl = document.getElementById(`lawyer-fallback-${lawyer.id}`);
@@ -495,7 +1158,7 @@
             chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
-        // Lawyer Bio Modal Logic (Displays Lawyer Photo or Monogram cleanly)
+        // Lawyer Bio Modal
         function openLawyerModal(id) {
             const lawyer = lawyersData.find(l => l.id === id);
             if (!lawyer) return;
@@ -538,7 +1201,21 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
-<!-- ... existing code ... -->
+
+        function selectLawyerForBooking(lawyerName) {
+            const selectEl = document.getElementById('lawyer-select');
+            if (selectEl) {
+                selectEl.value = lawyerName;
+            }
+            const bookingSection = document.getElementById('booking');
+            if (bookingSection) {
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast(`تم اختيار: ${lawyerName}`);
+        }
+
+        // Toast Helper
+        let toastTimeout;
         function showToast(message) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-message').textContent = message;
@@ -551,10 +1228,82 @@
             }, 3500);
         }
 
-        // Copy Text Helper (iFrame-safe fallback)
+        // Safe Copy Helper
         function copyText(text, successMsg) {
-<!-- ... existing code ... -->
-            // Configure WhatsApp & Mailto Links
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('تعذر النسخ التلقائي');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Consultation Form Submission & Receipt Generation
+        let latestBookingSummaryText = "";
+
+        document.getElementById('consultation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const clientName = document.getElementById('client-name').value.trim();
+            const clientPhone = document.getElementById('client-phone').value.trim();
+            const lawyerName = document.getElementById('lawyer-select').value;
+            const serviceType = document.getElementById('service-select').value;
+            const consultDate = document.getElementById('consult-date').value;
+            const consultTime = document.getElementById('consult-time').value;
+            const consultNotes = document.getElementById('consult-notes').value.trim();
+
+            const refNumber = "AR-" + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('receipt-ref').textContent = refNumber;
+            document.getElementById('receipt-details').innerHTML = `
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">اسم الموكل:</span>
+                    <span class="font-bold text-white">${clientName}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">رقم الهاتف:</span>
+                    <span dir="ltr" class="font-bold text-white">${clientPhone}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">المحامي المطلوب:</span>
+                    <span class="font-bold text-gold">${lawyerName}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">مجال الاستشارة:</span>
+                    <span class="font-bold text-white">${serviceType}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">الموعد المفضّل:</span>
+                    <span class="font-bold text-white">${consultDate} | ${consultTime}</span>
+                </div>
+                ${consultNotes ? `<div class="pt-1.5"><span class="text-gray-400 block mb-1">ملاحظات:</span><p class="text-gray-200 bg-white/5 p-2.5 rounded-lg">${consultNotes}</p></div>` : ''}
+            `;
+
+            latestBookingSummaryText =
+`السلام عليكم ورحمة الله وبركاته،
+طلب حجز استشارة قانونية - مكتب الرشيد للقانون
+رقم المرجع: ${refNumber}
+• الاسم: ${clientName}
+• رقم الهاتف: ${clientPhone}
+• المحامي المطلوب: ${lawyerName}
+• مجال الاستشارة: ${serviceType}
+• الموعد المفضّل: ${consultDate} (${consultTime})${consultNotes ? `\n• تفاصيل: ${consultNotes}` : ''}`;
+
             const encodedMessage = encodeURIComponent(latestBookingSummaryText);
             document.getElementById('receipt-wa1-btn').href = `https://wa.me/962796644116?text=${encodedMessage}`;
             document.getElementById('receipt-wa2-btn').href = `https://wa.me/962797424297?text=${encodedMessage}`;
@@ -574,17 +1323,15 @@
             }
         }
 
-        // =====================================================================
-        // DYNAMIC HIGH-RES QR CODE GENERATOR WITH CENTERED LOGO OVERLAY
-        // =====================================================================
+        // Dynamic High-Res QR Code Generator with Centered Firm Logo
         function generateBrandedQRCode() {
+            if (typeof QRCode === 'undefined') return;
             const hiddenContainer = document.getElementById('qr-hidden-generator');
             const finalCanvas = document.getElementById('qr-final-canvas');
             if (!hiddenContainer || !finalCanvas) return;
 
             hiddenContainer.innerHTML = '';
 
-            // Generate High Error Correction (Level H) QR Code so center logo never breaks scanning
             new QRCode(hiddenContainer, {
                 text: LIVE_SITE_URL,
                 width: 440,
@@ -594,57 +1341,35 @@
                 correctLevel: QRCode.CorrectLevel.H
             });
 
-            // Wait briefly for QRCode.js to render its internal canvas/img, then composite onto finalCanvas
             setTimeout(() => {
                 const qrSource = hiddenContainer.querySelector('canvas') || hiddenContainer.querySelector('img');
                 if (!qrSource) return;
 
                 const ctx = finalCanvas.getContext('2d');
-                const size = finalCanvas.width; // 480x480
+                const size = finalCanvas.width;
                 const pad = 20;
 
-                // Crisp white background
                 ctx.fillStyle = "#FFFFFF";
                 ctx.fillRect(0, 0, size, size);
-
-                // Draw generated QR matrix
                 ctx.drawImage(qrSource, pad, pad, size - pad * 2, size - pad * 2);
 
-                // Draw centered rounded white badge for the firm logo
                 const center = size / 2;
                 const badgeRadius = 54;
 
                 ctx.save();
                 ctx.beginPath();
                 ctx.arc(center, center, badgeRadius, 0, Math.PI * 2);
-                ctx.fillStyle = "#FFFFFF";
+                ctx.fillStyle = "#121212";
                 ctx.fill();
                 ctx.lineWidth = 4;
                 ctx.strokeStyle = "#C5A059";
                 ctx.stroke();
                 ctx.restore();
 
-                // Load firm logo ('logo.jpg') into center badge, or fallback to monogram 'R'
-                const logoImg = new Image();
-                logoImg.onload = () => {
+                const drawFallbackR = () => {
                     ctx.save();
                     ctx.beginPath();
-                    ctx.arc(center, center, badgeRadius - 6, 0, Math.PI * 2);
-                    ctx.clip();
-                    ctx.drawImage(
-                        logoImg,
-                        center - (badgeRadius - 6),
-                        center - (badgeRadius - 6),
-                        (badgeRadius - 6) * 2,
-                        (badgeRadius - 6) * 2
-                    );
-                    ctx.restore();
-                };
-                logoImg.onerror = () => {
-                    // Fallback black & gold 'R' badge
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.arc(center, center, badgeRadius - 6, 0, Math.PI * 2);
+                    ctx.arc(center, center, badgeRadius - 4, 0, Math.PI * 2);
                     ctx.fillStyle = "#121212";
                     ctx.fill();
                     ctx.fillStyle = "#C5A059";
@@ -654,8 +1379,26 @@
                     ctx.fillText("R", center, center + 3);
                     ctx.restore();
                 };
+
+                drawFallbackR();
+
+                const logoImg = new Image();
+                logoImg.onload = () => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(center, center, badgeRadius - 4, 0, Math.PI * 2);
+                    ctx.clip();
+                    ctx.drawImage(
+                        logoImg,
+                        center - (badgeRadius - 4),
+                        center - (badgeRadius - 4),
+                        (badgeRadius - 4) * 2,
+                        (badgeRadius - 4) * 2
+                    );
+                    ctx.restore();
+                };
                 logoImg.src = "logo.jpg";
-            }, 120);
+            }, 150);
         }
 
         function downloadQRCode() {
@@ -672,14 +1415,14 @@
             }
         }
 
-        // Initialize on Load
+        // Initialize Page
         document.addEventListener('DOMContentLoaded', () => {
             renderLawyers();
             renderServices();
             generateBrandedQRCode();
-            // Set minimum date for booking input to today
             const today = new Date().toISOString().split('T')[0];
-            document.getElementById('consult-date').setAttribute('min', today);
+            const dateInput = document.getElementById('consult-date');
+            if (dateInput) dateInput.setAttribute('min', today);
         });
     </script>
 </body>
