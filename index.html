@@ -116,18 +116,17 @@
         <div class="max-w-xl mx-auto px-4 -mt-36 sm:-mt-40 relative z-20">
             <div class="bg-white rounded-3xl shadow-floating border border-gray-100 p-7 sm:p-9 text-center relative">
                 
-                <!-- Geometric Monogram Emblem ("R" + Gavel/Justice Accent) -->
-                <div class="w-28 h-28 mx-auto -mt-20 mb-5 rounded-full bg-charcoal p-1.5 shadow-xl ring-4 ring-white flex items-center justify-center">
-                    <div class="w-full h-full rounded-full bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] border border-gold/40 flex flex-col items-center justify-center relative overflow-hidden">
-                        <svg class="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Outer Subtle Arch -->
+                <!-- Official Firm Logo ('./logo.jpg') with Fallback Emblem -->
+                <div class="w-32 h-32 mx-auto -mt-22 mb-5 rounded-full bg-white p-1.5 shadow-xl ring-4 ring-charcoal/10 flex items-center justify-center overflow-hidden">
+                    <div class="w-full h-full rounded-full bg-white border border-gold/40 flex items-center justify-center relative overflow-hidden">
+                        <img src="./logo.jpg" alt="شعار مكتب الرشيد للقانون"
+                            class="w-full h-full object-contain p-1.5"
+                            onerror="this.style.display='none'; document.getElementById('logo-fallback-svg').classList.remove('hidden');">
+                        <svg id="logo-fallback-svg" class="hidden w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="50" cy="50" r="44" stroke="#C5A059" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
-                            <!-- Authoritative Serif Letter R -->
-                            <path d="M36 25H56C65.5 25 71 30.2 71 38.5C71 45.2 66.8 50.1 60.2 51.6L72.5 74H61.5L50.5 53H45.5V74H36V25ZM45.5 32.5V45.5H55C59.8 45.5 62.2 42.8 62.2 39C62.2 35.1 59.8 32.5 55 32.5H45.5Z" fill="#FFFFFF"/>
-                            <!-- Legal Gavel Diagonal Accent -->
+                            <path d="M36 25H56C65.5 25 71 30.2 71 38.5C71 45.2 66.8 50.1 60.2 51.6L72.5 74H61.5L50.5 53H45.5V74H36V25ZM45.5 32.5V45.5H55C59.8 45.5 62.2 42.8 62.2 39C62.2 35.1 59.8 32.5 55 32.5H45.5Z" fill="#121212"/>
                             <path d="M24 58L47 45L49 48.5L26 61.5L24 58Z" fill="#C5A059"/>
                             <rect x="19" y="53" width="12" height="6" rx="1.5" transform="rotate(-30 19 53)" fill="#C5A059"/>
-                            <!-- Base Pedestal -->
                             <rect x="24" y="75" width="52" height="3.5" rx="1.5" fill="#C5A059"/>
                         </svg>
                     </div>
@@ -276,6 +275,33 @@
                     <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 text-center">
                         <div class="font-heading text-2xl font-extrabold text-white">٩</div>
                         <div class="text-xs text-gray-400 mt-1">تخصصات قانونية شاملة</div>
+                    </div>
+                </div>
+
+                <!-- Values & Methodology Highlights -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div class="bg-white/[0.04] border border-white/10 rounded-3xl p-6 sm:p-7 hover:border-gold/40 transition-colors">
+                        <div class="flex items-center gap-3.5 mb-3">
+                            <div class="w-11 h-11 rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shield-halved text-lg"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-white">قيمنا ومبادئنا المهنية</h3>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+                            الكفاءة القانونية، النزاهة والأمانة، السرية والخصوصية التامة في حفظ المعلومات والوثائق، الدقة والاهتمام بالتفاصيل، والشفافية في التواصل وتوضيح الرأي القانوني للموكلين.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/[0.04] border border-white/10 rounded-3xl p-6 sm:p-7 hover:border-gold/40 transition-colors">
+                        <div class="flex items-center gap-3.5 mb-3">
+                            <div class="w-11 h-11 rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-compass-drafting text-lg"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-white">منهجية العمل</h3>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+                            دراسة الوقائع والمستندات بعناية، تحليل التشريعات والأحكام القضائية ذات الصلة، وضع التصور القانوني السليم، وإعداد اللوائح والمذكرات ومتابعة مجريات الملف وإطلاع الموكل على كل مستجد.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -578,9 +604,7 @@
                     </span>
                 </a>
             </div>
-        </div>
-
-        <!-- QR Code Card -->
+        <!-- QR Code Card ('./qr.jpg') -->
         <div>
             <div class="text-center mb-6">
                 <h2 class="font-heading text-2xl font-extrabold text-charcoal">رمز الاستجابة السريعة (QR)</h2>
@@ -588,35 +612,37 @@
             </div>
 
             <div class="bg-white rounded-3xl shadow-card border border-gray-100 p-7 text-center relative mt-8">
-                <!-- Centered Top Monogram Badge -->
-                <div class="w-16 h-16 mx-auto -mt-14 mb-4 rounded-full bg-charcoal p-1 shadow-lg ring-4 ring-white flex items-center justify-center">
-                    <div class="w-full h-full rounded-full border border-gold/50 flex items-center justify-center font-heading font-black text-white text-2xl">
+                <!-- Centered Top Logo Badge -->
+                <div class="w-16 h-16 mx-auto -mt-14 mb-4 rounded-full bg-white p-1 shadow-lg ring-4 ring-charcoal/10 flex items-center justify-center overflow-hidden">
+                    <img src="./logo.jpg" alt="شعار الرشيد" class="w-full h-full object-contain rounded-full"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <div class="hidden w-full h-full rounded-full bg-charcoal border border-gold/50 flex items-center justify-center font-heading font-black text-white text-2xl">
                         R
                     </div>
                 </div>
 
-                <!-- Crisp High-Contrast QR SVG with R Center -->
-                <div class="w-48 h-48 mx-auto p-3 bg-white border-2 border-gray-100 rounded-2xl relative flex items-center justify-center">
-                    <svg class="w-full h-full text-charcoal" viewBox="0 0 120 120" fill="currentColor">
-                        <!-- Top-Right Finder -->
-                        <path d="M85 10h25v25H85V10zm4 4v17h17V14H89zm4 4h9v9h-9v-9z"/>
-                        <!-- Top-Left Finder -->
-                        <path d="M10 10h25v25H10V10zm4 4v17h17V14H14zm4 4h9v9h-9v-9z"/>
-                        <!-- Bottom-Left Finder -->
-                        <path d="M10 85h25v25H10V85zm4 4v17h17V89H14zm4 4h9v9h-9v-9z"/>
-                        <!-- Stylized QR Data Modules -->
-                        <rect x="42" y="10" width="6" height="6"/><rect x="54" y="10" width="12" height="6"/><rect x="72" y="10" width="6" height="6"/>
-                        <rect x="42" y="22" width="12" height="6"/><rect x="66" y="22" width="12" height="6"/>
-                        <rect x="42" y="34" width="6" height="6"/><rect x="54" y="34" width="6" height="6"/><rect x="72" y="34" width="6" height="6"/>
-                        <rect x="10" y="42" width="12" height="6"/><rect x="28" y="42" width="6" height="6"/><rect x="85" y="42" width="12" height="6"/><rect x="104" y="42" width="6" height="6"/>
-                        <rect x="16" y="54" width="18" height="6"/><rect x="85" y="54" width="6" height="6"/><rect x="97" y="54" width="13" height="6"/>
-                        <rect x="10" y="66" width="6" height="6"/><rect x="22" y="66" width="12" height="6"/><rect x="85" y="66" width="18" height="6"/>
-                        <rect x="42" y="85" width="6" height="12"/><rect x="54" y="85" width="12" height="6"/><rect x="72" y="85" width="12" height="6"/><rect x="92" y="85" width="18" height="6"/>
-                        <rect x="42" y="104" width="18" height="6"/><rect x="66" y="97" width="6" height="13"/><rect x="78" y="97" width="12" height="6"/><rect x="97" y="97" width="13" height="13"/>
-                    </svg>
-                    <!-- Center R Emblem inside QR -->
-                    <div class="absolute w-11 h-11 rounded-xl bg-charcoal text-gold font-heading font-black text-lg flex items-center justify-center shadow-md border-2 border-white">
-                        R
+                <!-- Uploaded Official QR Image ('./qr.jpg') with Fallback SVG -->
+                <div class="w-52 h-52 mx-auto p-3 bg-white border-2 border-gray-100 rounded-2xl relative flex items-center justify-center shadow-inner">
+                    <img src="./qr.jpg" alt="رمز QR لمكتب الرشيد للقانون"
+                        class="w-full h-full object-contain rounded-xl"
+                        onerror="this.style.display='none'; document.getElementById('qr-fallback-box').classList.remove('hidden');">
+                    <div id="qr-fallback-box" class="hidden w-full h-full relative flex items-center justify-center">
+                        <svg class="w-full h-full text-charcoal" viewBox="0 0 120 120" fill="currentColor">
+                            <path d="M85 10h25v25H85V10zm4 4v17h17V14H89zm4 4h9v9h-9v-9z"/>
+                            <path d="M10 10h25v25H10V10zm4 4v17h17V14H14zm4 4h9v9h-9v-9z"/>
+                            <path d="M10 85h25v25H10V85zm4 4v17h17V89H14zm4 4h9v9h-9v-9z"/>
+                            <rect x="42" y="10" width="6" height="6"/><rect x="54" y="10" width="12" height="6"/><rect x="72" y="10" width="6" height="6"/>
+                            <rect x="42" y="22" width="12" height="6"/><rect x="66" y="22" width="12" height="6"/>
+                            <rect x="42" y="34" width="6" height="6"/><rect x="54" y="34" width="6" height="6"/><rect x="72" y="34" width="6" height="6"/>
+                            <rect x="10" y="42" width="12" height="6"/><rect x="28" y="42" width="6" height="6"/><rect x="85" y="42" width="12" height="6"/><rect x="104" y="42" width="6" height="6"/>
+                            <rect x="16" y="54" width="18" height="6"/><rect x="85" y="54" width="6" height="6"/><rect x="97" y="54" width="13" height="6"/>
+                            <rect x="10" y="66" width="6" height="6"/><rect x="22" y="66" width="12" height="6"/><rect x="85" y="66" width="18" height="6"/>
+                            <rect x="42" y="85" width="6" height="12"/><rect x="54" y="85" width="12" height="6"/><rect x="72" y="85" width="12" height="6"/><rect x="92" y="85" width="18" height="6"/>
+                            <rect x="42" y="104" width="18" height="6"/><rect x="66" y="97" width="6" height="13"/><rect x="78" y="97" width="12" height="6"/><rect x="97" y="97" width="13" height="13"/>
+                        </svg>
+                        <div class="absolute w-11 h-11 rounded-xl bg-charcoal text-gold font-heading font-black text-lg flex items-center justify-center shadow-md border-2 border-white">
+                            R
+                        </div>
                     </div>
                 </div>
 
@@ -704,13 +730,18 @@
                         <span>السبت</span>
                     </div>
                     <div class="col-span-7 border border-dashed border-white/20 rounded-xl py-2.5 px-3.5 text-center text-xs sm:text-sm text-gray-400">
-                        مغلق
+                        مغلق (أو حسب الموعد المسبق)
                     </div>
                 </div>
             </div>
 
-            <!-- Footer Copyright -->
+            <!-- Footer Copyright with Logo -->
             <div class="text-center mt-10 pt-6 border-t border-white/10 text-xs text-gray-400">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-white p-1 shadow-md flex items-center justify-center overflow-hidden">
+                    <img src="./logo.jpg" alt="شعار مكتب الرشيد للقانون" class="w-full h-full object-contain rounded-full"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden font-heading font-black text-charcoal text-lg">R</span>
+                </div>
                 <p class="font-bold text-gray-300">مكتب الرشيد للقانون • تأسس عام ٢٠١١</p>
                 <p class="mt-1">التميز والثقة في الخدمات القانونية • عمّان - الأردن</p>
             </div>
@@ -783,7 +814,7 @@
             </button>
 
             <div class="flex items-center gap-4 mb-5">
-                <div id="modal-avatar" class="w-16 h-16 rounded-2xl bg-charcoal text-gold font-heading font-extrabold text-xl flex items-center justify-center shrink-0 border border-gold/40">
+                <div id="modal-avatar" class="w-16 h-16 rounded-2xl bg-charcoal text-gold font-heading font-extrabold text-xl flex items-center justify-center shrink-0 border border-gold/40 overflow-hidden">
                 </div>
                 <div>
                     <span id="modal-since" class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-gold-dark text-xs font-bold mb-1"></span>
@@ -811,11 +842,12 @@
          JAVASCRIPT LOGIC & DATA
     ====================================================================== -->
     <script>
-        // 1. Official Data for All 6 Lawyers from Al-Rashid Law Firm Profile
+        // 1. Official Data for All 6 Lawyers with Uploaded GitHub Portrait Images
         const lawyersData = [
             {
                 id: 1,
                 initials: "م ش",
+                image: "./استاذ محمد شعبان.jpg",
                 name: "الأستاذ المحامي محمد داود شعبان",
                 role: "محامٍ ومستشار قانوني ومحكّم تجاري دولي",
                 since: "يزاول المهنة منذ ٢٠٠٥",
@@ -824,12 +856,13 @@
                 fullBio: [
                     "محامٍ ومستشار قانوني ومحكّم تجاري دولي يزاول مهنة المحاماة منذ عام ٢٠٠٥، ويتمتع بخبرة مهنية واسعة في المملكة الأردنية الهاشمية ودولة الإمارات العربية المتحدة في مجالات القانون التجاري، قانون الشركات، العقارات، الاستثمار، القضايا المالية والمصرفية والعمالية والجزائية.",
                     "عمل محامياً ومستشاراً قانونياً للسفارة الكويتية لأكثر من عشرة أعوام، وتولى منصب المحامي الأول لمكتب معالي وزير العدل ورئيس المجلس القضائي السيد راتب الوزني، كما يعمل مستشاراً ومحاضراً في قانون المالكين والمستأجرين والملكية العقارية.",
-                    "قدّم الخدمات والاستشارات القانونية لنخبة من كبرى الشركات والمؤسسات، من أبرزها: شركة إعمار، شركة المنارة للتأمين، مكتب الهرمودي في أبوظبي، مستشفى ابن الهيثم، الشركة الأولى للتمويل، جامعة العلوم التطبيقية، شركات الأوراق المالية والبورصة، وعدد من شركات الشايع ومدارس الاتحاد."
+                    "قدّم الخدمات والاستشارات القانونية لنخبة من كبرى الشركات والمؤسسات، من أبرزها: شركة إعمار، شركة المنارة للتأمين، مكتب الهرمودي في أبوظبي (ومن بينهم السيد محمد رسول الهرمودي)، مستشفى ابن الهيثم، الشركة الأولى للتمويل، جامعة العلوم التطبيقية، شركات عاملة في الأسهم والبورصة وهيئة الأوراق المالية، شركة النواة، شركة الضيعة، وعدد من شركات الشايع ومدارس الاتحاد."
                 ]
             },
             {
                 id: 2,
                 initials: "أ ش",
+                image: "./دكتور ايمن الشديفات.jpg",
                 name: "الدكتور المحامي أيمن موسى الشديفات",
                 role: "دكتوراة في القانون الدولي • محامٍ ومستشار قانوني",
                 since: "يزاول المهنة منذ ٢٠١١",
@@ -843,6 +876,7 @@
             {
                 id: 3,
                 initials: "م س",
+                image: "./استاذ محمد الشواورة.jpg",
                 name: "الأستاذ المحامي محمد سلام الشواورة",
                 role: "محامٍ ومستشار قانوني",
                 since: "يزاول المهنة منذ ٢٠١١",
@@ -856,6 +890,7 @@
             {
                 id: 4,
                 initials: "س ش",
+                image: "./استاذة سوسن الشحروري.jpg",
                 name: "الأستاذة المحامية سوسن زكي الشحروري",
                 role: "محامية ومستشارة قانونية",
                 since: "تزاول المهنة منذ ٢٠١٢",
@@ -869,6 +904,7 @@
             {
                 id: 5,
                 initials: "ز م",
+                image: "./استاذ زيد المناصير.jpg",
                 name: "الأستاذ المحامي زيد ذياب المناصير",
                 role: "محامٍ ومستشار قانوني",
                 since: "يزاول المهنة منذ ٢٠١٦",
@@ -882,6 +918,7 @@
             {
                 id: 6,
                 initials: "ع س",
+                image: "./استاذ عامر السلايطة.jpg",
                 name: "الأستاذ المحامي عامر زايد السلايطة",
                 role: "محامٍ ومستشار قانوني",
                 since: "يزاول المهنة منذ ٢٠٢١",
@@ -939,19 +976,19 @@
             {
                 icon: "fa-file-contract",
                 title: "الاستشارات وصياغة ومراجعة العقود",
-                desc: "تقديم الاستشارات القانونية للأفراد والشركات وإعداد وصياغة ومراجعة العقود والاتفاقيات والوثائق القانونية."
-            }
-        ];
-
-        // Render Lawyers Cards
+        // Render Lawyers Cards with Portrait Photos (object-cover object-top + graceful fallback)
         function renderLawyers() {
             const grid = document.getElementById('lawyers-grid');
             grid.innerHTML = lawyersData.map(lawyer => `
                 <div class="bg-white rounded-3xl shadow-card hover:shadow-card-hover border border-gray-100 p-6 flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="flex items-center justify-between gap-3 mb-4">
-                            <div class="w-14 h-14 rounded-2xl bg-charcoal text-gold font-heading font-extrabold text-lg flex items-center justify-center border border-gold/30 shrink-0">
-                                ${lawyer.initials}
+                            <div class="w-16 h-16 rounded-2xl bg-charcoal text-gold font-heading font-extrabold text-lg flex items-center justify-center border-2 border-gold/40 shrink-0 overflow-hidden shadow-sm">
+                                <img src="${lawyer.image}" alt="${lawyer.name}"
+                                    style="object-fit: cover; object-position: top center;"
+                                    class="w-full h-full"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <span class="hidden">${lawyer.initials}</span>
                             </div>
                             <span class="px-3 py-1 rounded-full bg-gray-100 text-charcoal text-xs font-bold">
                                 ${lawyer.since}
@@ -1019,19 +1056,20 @@
         }
 
         function toggleService(idx) {
-            const desc = document.getElementById(`srv-desc-${idx}`);
-            const chevron = document.getElementById(`srv-chevron-${idx}`);
-            const isHidden = desc.classList.contains('hidden');
-            desc.classList.toggle('hidden');
-            chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
-        }
-
-        // Lawyer Bio Modal Logic
+        // Lawyer Bio Modal Logic (Displays Lawyer Photo or Initials cleanly)
         function openLawyerModal(id) {
             const lawyer = lawyersData.find(l => l.id === id);
             if (!lawyer) return;
 
-            document.getElementById('modal-avatar').textContent = lawyer.initials;
+            const avatarContainer = document.getElementById('modal-avatar');
+            avatarContainer.innerHTML = `
+                <img src="${lawyer.image}" alt="${lawyer.name}"
+                    style="object-fit: cover; object-position: top center;"
+                    class="w-full h-full"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <span class="hidden">${lawyer.initials}</span>
+            `;
+
             document.getElementById('modal-since').textContent = lawyer.since;
             document.getElementById('modal-name').textContent = lawyer.name;
             document.getElementById('modal-role').textContent = lawyer.role;
