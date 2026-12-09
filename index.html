@@ -1020,4 +1020,453 @@
             {
                 icon: "fa-briefcase",
                 title: "القضايا التجارية وقانون الشركات",
-                desc: "تأسيس الشركات ومتابعة شؤونها القانونية، المعاملات التجارية، والنزاعات التجارية والت
+                desc: "تأسيس الشركات ومتابعة شؤونها القانونية، المعاملات التجارية، والنزاعات التجارية والتعاقدية."
+            },
+            {
+                icon: "fa-users-gear",
+                title: "القضايا العمالية وعلاقات العمل",
+                desc: "متابعة القضايا والنزاعات العمالية وتقديم الاستشارات القانونية المتعلقة بعقود وعلاقات العمل وحقوق العمال وأصحاب العمل."
+            },
+            {
+                icon: "fa-gavel",
+                title: "القضايا الجزائية والدفاع القانوني",
+                desc: "خدمات التمثيل والدفاع القانوني في القضايا الجزائية ومتابعة الإجراءات أمام النيابة العامة والمحاكم الجزائية المختصة."
+            },
+            {
+                icon: "fa-building",
+                title: "القضايا العقارية والملكية",
+                desc: "متابعة المنازعات العقارية والحقوق المتعلقة بالأموال غير المنقولة وقضايا المالكين والمستأجرين."
+            },
+            {
+                icon: "fa-file-invoice-dollar",
+                title: "القضايا التنفيذية والمطالبات المالية",
+                desc: "متابعة المطالبات المالية وتحصيل الحقوق ومباشرة إجراءات التنفيذ أمام دوائر التنفيذ المختصة."
+            },
+            {
+                icon: "fa-handshake-angle",
+                title: "التحكيم وتسوية النزاعات",
+                desc: "الخدمات المرتبطة باتفاقيات التحكيم وإجراءات التحكيم التجاري المحلي والدولي وتمثيل الموكلين في النزاعات التحكيمية."
+            },
+            {
+                icon: "fa-file-contract",
+                title: "الاستشارات وصياغة ومراجعة العقود",
+                desc: "تقديم الاستشارات القانونية للأفراد والشركات والمؤسسات وإعداد وصياغة ومراجعة العقود والاتفاقيات والوثائق القانونية المختلفة."
+            }
+        ];
+
+        // Navigation Drawer Toggle
+        function toggleNavDrawer() {
+            const drawer = document.getElementById('nav-drawer');
+            const overlay = document.getElementById('nav-drawer-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Progressive Image Loader for Arabic & English Filenames on GitHub Pages
+        function loadLawyerPortrait(imgElement, candidates, fallbackElement) {
+            const expandedQueue = [];
+            candidates.forEach(file => {
+                expandedQueue.push(file);
+                expandedQueue.push("./" + file);
+                const encoded = encodeURI(file);
+                if (encoded !== file) {
+                    expandedQueue.push(encoded);
+                    expandedQueue.push("./" + encoded);
+                }
+            });
+
+            let attemptIndex = 0;
+
+            function tryNextSource() {
+                if (attemptIndex >= expandedQueue.length) {
+                    imgElement.style.display = 'none';
+                    if (fallbackElement) fallbackElement.classList.remove('hidden');
+                    return;
+                }
+                const currentSrc = expandedQueue[attemptIndex++];
+                const tester = new Image();
+                tester.onload = () => {
+                    imgElement.src = currentSrc;
+                    imgElement.style.display = 'block';
+                    if (fallbackElement) fallbackElement.classList.add('hidden');
+                };
+                tester.onerror = () => {
+                    tryNextSource();
+                };
+                tester.src = currentSrc;
+            }
+
+            tryNextSource();
+        }
+
+        // Render Lawyers Grid
+        function renderLawyers() {
+            const grid = document.getElementById('lawyers-grid');
+            grid.innerHTML = lawyersData.map(lawyer => `
+                <div class="bg-white rounded-3xl shadow-card hover:shadow-card-hover border border-gray-100 p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="w-16 h-16 rounded-2xl bg-charcoal text-gold font-heading font-extrabold text-lg flex items-center justify-center border-2 border-gold/40 shrink-0 overflow-hidden shadow-sm relative">
+                                <img id="lawyer-img-${lawyer.id}" alt="${lawyer.name}"
+                                    style="display: none; object-fit: cover; object-position: top center;"
+                                    class="w-full h-full">
+                                <div id="lawyer-fallback-${lawyer.id}" class="flex flex-col items-center justify-center w-full h-full bg-gradient-to-br from-charcoal to-black text-gold">
+                                    <span class="font-heading font-black text-base leading-none">${lawyer.initials}</span>
+                                    <i class="fa-solid fa-scale-balanced text-[9px] text-white/50 mt-1"></i>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-gray-100 text-charcoal text-xs font-bold">
+                                ${lawyer.since}
+                            </span>
+                        </div>
+
+                        <h3 class="font-heading text-lg font-extrabold text-charcoal leading-snug">
+                            ${lawyer.name}
+                        </h3>
+                        <p class="text-xs font-bold text-gold-dark mt-1">
+                            ${lawyer.role}
+                        </p>
+
+                        <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mt-3">
+                            ${lawyer.shortBio}
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            ${lawyer.tags.map(tag => `
+                                <span class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200/80 text-gray-700 text-[11px] font-medium">
+                                    ${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 mt-6 pt-4 border-t border-gray-100">
+                        <button type="button" onclick="openLawyerModal(${lawyer.id})"
+                            class="py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-charcoal font-bold text-xs transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span>السيرة المهنية</span>
+                        </button>
+                        <button type="button" onclick="selectLawyerForBooking('${lawyer.name}')"
+                            class="py-2.5 px-3 rounded-xl bg-charcoal hover:bg-black text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-calendar-check text-gold"></i>
+                            <span>احجز استشارة</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lawyersData.forEach(lawyer => {
+                const imgEl = document.getElementById(`lawyer-img-${lawyer.id}`);
+                const fbEl = document.getElementById(`lawyer-fallback-${lawyer.id}`);
+                if (imgEl) {
+                    loadLawyerPortrait(imgEl, lawyer.imageCandidates, fbEl);
+                }
+            });
+        }
+
+        // Render Interactive Practice Areas
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = servicesData.map((srv, idx) => `
+                <div onclick="toggleService(${idx})"
+                    class="cursor-pointer bg-gray-50/70 hover:bg-white rounded-2xl border border-gray-200/80 hover:border-charcoal p-5 transition-all duration-200">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-charcoal text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${srv.icon} text-sm"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-sm sm:text-base text-charcoal leading-snug">
+                                ${srv.title}
+                            </h3>
+                        </div>
+                        <i id="srv-chevron-${idx}" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform duration-200"></i>
+                    </div>
+                    <p id="srv-desc-${idx}" class="hidden text-xs sm:text-sm text-gray-600 leading-relaxed mt-3 pt-3 border-t border-gray-200/70">
+                        ${srv.desc}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function toggleService(idx) {
+            const desc = document.getElementById(`srv-desc-${idx}`);
+            const chevron = document.getElementById(`srv-chevron-${idx}`);
+            const isHidden = desc.classList.contains('hidden');
+            desc.classList.toggle('hidden');
+            chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Lawyer Bio Modal
+        function openLawyerModal(id) {
+            const lawyer = lawyersData.find(l => l.id === id);
+            if (!lawyer) return;
+
+            const avatarContainer = document.getElementById('modal-avatar');
+            avatarContainer.innerHTML = `
+                <img id="modal-lawyer-img" alt="${lawyer.name}"
+                    style="display: none; object-fit: cover; object-position: top center;"
+                    class="w-full h-full">
+                <div id="modal-lawyer-fb" class="flex flex-col items-center justify-center w-full h-full bg-charcoal text-gold">
+                    <span class="font-heading font-black text-lg leading-none">${lawyer.initials}</span>
+                    <i class="fa-solid fa-scale-balanced text-[10px] text-white/50 mt-1"></i>
+                </div>
+            `;
+
+            loadLawyerPortrait(
+                document.getElementById('modal-lawyer-img'),
+                lawyer.imageCandidates,
+                document.getElementById('modal-lawyer-fb')
+            );
+
+            document.getElementById('modal-since').textContent = lawyer.since;
+            document.getElementById('modal-name').textContent = lawyer.name;
+            document.getElementById('modal-role').textContent = lawyer.role;
+            document.getElementById('modal-bio').innerHTML = lawyer.fullBio.map(p => `<p>${p}</p>`).join('');
+
+            const bookBtn = document.getElementById('modal-book-btn');
+            bookBtn.onclick = () => {
+                closeLawyerModal();
+                selectLawyerForBooking(lawyer.name);
+            };
+
+            const modal = document.getElementById('lawyer-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLawyerModal() {
+            const modal = document.getElementById('lawyer-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectLawyerForBooking(lawyerName) {
+            const selectEl = document.getElementById('lawyer-select');
+            if (selectEl) {
+                selectEl.value = lawyerName;
+            }
+            const bookingSection = document.getElementById('booking');
+            if (bookingSection) {
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast(`تم اختيار: ${lawyerName}`);
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Safe Copy Helper
+        function copyText(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('تعذر النسخ التلقائي');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Consultation Form Submission & Receipt Generation (Directed to Bookings Number: 0799219990)
+        let latestBookingSummaryText = "";
+
+        document.getElementById('consultation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const clientName = document.getElementById('client-name').value.trim();
+            const clientPhone = document.getElementById('client-phone').value.trim();
+            const lawyerName = document.getElementById('lawyer-select').value;
+            const serviceType = document.getElementById('service-select').value;
+            const consultDate = document.getElementById('consult-date').value;
+            const consultTime = document.getElementById('consult-time').value;
+            const consultNotes = document.getElementById('consult-notes').value.trim();
+
+            const refNumber = "AR-" + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('receipt-ref').textContent = refNumber;
+            document.getElementById('receipt-details').innerHTML = `
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">اسم الموكل:</span>
+                    <span class="font-bold text-white">${clientName}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">رقم الهاتف:</span>
+                    <span dir="ltr" class="font-bold text-white">${clientPhone}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">المحامي المطلوب:</span>
+                    <span class="font-bold text-gold">${lawyerName}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">مجال الاستشارة:</span>
+                    <span class="font-bold text-white">${serviceType}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-white/10">
+                    <span class="text-gray-400">الموعد المفضّل:</span>
+                    <span class="font-bold text-white">${consultDate} | ${consultTime}</span>
+                </div>
+                ${consultNotes ? `<div class="pt-1.5"><span class="text-gray-400 block mb-1">ملاحظات:</span><p class="text-gray-200 bg-white/5 p-2.5 rounded-lg">${consultNotes}</p></div>` : ''}
+            `;
+
+            latestBookingSummaryText =
+`السلام عليكم ورحمة الله وبركاته،
+طلب حجز استشارة قانونية - مكتب الرشيد للقانون
+رقم المرجع: ${refNumber}
+• الاسم: ${clientName}
+• رقم الهاتف: ${clientPhone}
+• المحامي المطلوب: ${lawyerName}
+• مجال الاستشارة: ${serviceType}
+• الموعد المفضّل: ${consultDate} (${consultTime})${consultNotes ? `\n• تفاصيل: ${consultNotes}` : ''}`;
+
+            const encodedMessage = encodeURIComponent(latestBookingSummaryText);
+            document.getElementById('receipt-wa-booking-btn').href = `https://wa.me/${BOOKINGS_WA_NUMBER}?text=${encodedMessage}`;
+
+            const mailSubject = encodeURIComponent(`طلب حجز استشارة قانونية (${refNumber}) - ${clientName}`);
+            document.getElementById('receipt-mailto-btn').href = `mailto:alrashedlawfirm@gmail.com?subject=${mailSubject}&body=${encodedMessage}`;
+
+            const receiptCard = document.getElementById('booking-receipt');
+            receiptCard.classList.remove('hidden');
+            receiptCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast('تم إصدار إيصال طلب الاستشارة بنجاح');
+        });
+
+        function copyBookingDetails() {
+            if (latestBookingSummaryText) {
+                copyText(latestBookingSummaryText, 'تم نسخ تفاصيل طلب الحجز بنجاح');
+            }
+        }
+
+        // Dynamic High-Res QR Code Generator with Centered Firm Logo
+        function generateBrandedQRCode() {
+            if (typeof QRCode === 'undefined') return;
+            const hiddenContainer = document.getElementById('qr-hidden-generator');
+            const finalCanvas = document.getElementById('qr-final-canvas');
+            if (!hiddenContainer || !finalCanvas) return;
+
+            hiddenContainer.innerHTML = '';
+
+            new QRCode(hiddenContainer, {
+                text: LIVE_SITE_URL,
+                width: 440,
+                height: 440,
+                colorDark: "#121212",
+                colorLight: "#FFFFFF",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            setTimeout(() => {
+                const qrSource = hiddenContainer.querySelector('canvas') || hiddenContainer.querySelector('img');
+                if (!qrSource) return;
+
+                const ctx = finalCanvas.getContext('2d');
+                const size = finalCanvas.width;
+                const pad = 20;
+
+                ctx.fillStyle = "#FFFFFF";
+                ctx.fillRect(0, 0, size, size);
+                ctx.drawImage(qrSource, pad, pad, size - pad * 2, size - pad * 2);
+
+                const center = size / 2;
+                const badgeRadius = 54;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(center, center, badgeRadius, 0, Math.PI * 2);
+                ctx.fillStyle = "#121212";
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = "#C5A059";
+                ctx.stroke();
+                ctx.restore();
+
+                const drawFallbackR = () => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(center, center, badgeRadius - 4, 0, Math.PI * 2);
+                    ctx.fillStyle = "#121212";
+                    ctx.fill();
+                    ctx.fillStyle = "#C5A059";
+                    ctx.font = "900 48px Cairo, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText("R", center, center + 3);
+                    ctx.restore();
+                };
+
+                drawFallbackR();
+
+                const logoImg = new Image();
+                logoImg.onload = () => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(center, center, badgeRadius - 4, 0, Math.PI * 2);
+                    ctx.clip();
+                    ctx.drawImage(
+                        logoImg,
+                        center - (badgeRadius - 4),
+                        center - (badgeRadius - 4),
+                        (badgeRadius - 4) * 2,
+                        (badgeRadius - 4) * 2
+                    );
+                    ctx.restore();
+                };
+                logoImg.src = "logo.jpg";
+            }, 150);
+        }
+
+        function downloadQRCode() {
+            const canvas = document.getElementById('qr-final-canvas');
+            if (!canvas) return;
+            try {
+                const link = document.createElement('a');
+                link.download = 'AlRashed-Law-Firm-QR.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('تم تحميل صورة كود QR بنجاح');
+            } catch (err) {
+                showToast('يمكنك حفظ الصورة بالضغط المطول على رمز QR');
+            }
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLawyers();
+            renderServices();
+            generateBrandedQRCode();
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('consult-date');
+            if (dateInput) dateInput.setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>
